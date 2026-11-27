@@ -6,8 +6,9 @@ __pycache__/
 *.py[c]
 *.pyo
 
-# Logs
+# Logs (all locations)
 logs/*.log
+WhatsAppSender/logs/*.log
 
 # Virtual environment
 venv/
