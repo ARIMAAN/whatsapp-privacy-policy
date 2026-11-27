@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "WhatsAppSender/api/webhook.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/webhook", "dest": "/WhatsAppSender/api/webhook.py" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
