@@ -1,0 +1,14 @@
+# Environment variables (contains sensitive credentials)
+.env
+
+# Python cache
+__pycache__/
+*.py[c]
+*.pyo
+
+# Logs
+logs/*.log
+
+# Virtual environment
+venv/
+.venv/
