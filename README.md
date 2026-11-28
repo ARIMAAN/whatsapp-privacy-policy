@@ -4,7 +4,7 @@
 
 Sender during testing: **Meta-provided test WhatsApp number** connected to your Meta developer app.
 
-PDF recipient: **+91 7010815965** (the receiving number supplied for this test).
+PDF recipient: **+91 9360815965** (the receiving number supplied for this test).
 
 A website visitor submits a contact form. The backend converts the submitted details into a PDF and sends that PDF to your designated WhatsApp number.
 
@@ -15,7 +15,7 @@ A website visitor submits a contact form. The backend converts the submitted det
 - **Meta WhatsApp Cloud API** — uploads the PDF and sends a document message to the receiving number
 - **Sarvam AI and Twilio are not required** for this workflow
 
-**Important:** The PDF is sent FROM the Meta test sender TO `+91 7010815965`.  
+**Important:** The PDF is sent FROM the Meta test sender TO `+91 9360815965`.  
 The customer who fills in the website form does **not** receive the PDF in this workflow.
 
 ---
@@ -30,8 +30,8 @@ The customer who fills in the website form does **not** receive the PDF in this 
    - Phone Number ID
    - WhatsApp Business Account ID (WABA ID)
    - Temporary access token
-4. Add and verify receiving number `+91 7010815965` as a test recipient
-5. Send Meta's `hello_world` test message from the test sender to `+91 7010815965` to confirm the connection
+4. Add and verify receiving number `+91 9360815965` as a test recipient
+5. Send Meta's `hello_world` test message from the test sender to `+91 9360815965` to confirm the connection
 
 ### Install & run
 ```bash
@@ -47,7 +47,7 @@ npm start
 # Server runs on http://localhost:3000
 ```
 
-Open `http://localhost:3000`, submit the contact form, and check WhatsApp on `+91 7010815965` for the delivered PDF.
+Open `http://localhost:3000`, submit the contact form, and check WhatsApp on `+91 9360815965` for the delivered PDF.
 
 ---
 
@@ -98,7 +98,7 @@ app.use('/api/webhooks', require('./src/routes/webhookRoute'));
 4. Add **Environment Variables** in Vercel project settings:
    - `PHONE_NUMBER_ID`
    - `WHATSAPP_ACCESS_TOKEN`
-   - `RECIPIENT_PHONE` (= `+917010815965`)
+   - `RECIPIENT_PHONE` (= `+919360815965`)
    - `WEBHOOK_VERIFY_TOKEN` (= your chosen verify token)
 5. Deploy. Your contact form is live at the Vercel URL.
 

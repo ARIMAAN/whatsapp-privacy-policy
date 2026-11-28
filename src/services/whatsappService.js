@@ -17,7 +17,7 @@ const API_VERSION = 'v20.0';
 async function sendPdfViaWhatsApp(pdfPath, formData) {
   const phoneNumberId = process.env.PHONE_NUMBER_ID;
   const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
-  const recipient = process.env.RECIPIENT_PHONE || '+917010815965';
+  const recipient = process.env.RECIPIENT_PHONE || '+919360815965';
 
   if (!phoneNumberId || !accessToken) {
     throw new Error(
