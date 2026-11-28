@@ -95,7 +95,7 @@
 
     <div class="hint">
       <strong>What happens:</strong> The PDF (<em>divine-gift.pdf</em>) will be uploaded to Meta
-      and delivered as a document message via WhatsApp Cloud API to <strong>+91 9360815965</strong>.
+      and delivered as a document message via WhatsApp Cloud API to your configured receiving number.
     </div>
   </div>
 
@@ -124,7 +124,7 @@
         }
 
         status.className = 'status success';
-        status.textContent = '✅ PDF sent via WhatsApp to +91 9360815965.';
+        status.textContent = '✅ PDF sent via WhatsApp to your configured receiving number.';
       } catch (err) {
         status.className = 'status error';
         status.textContent = '❌ ' + err.message;

@@ -17,11 +17,11 @@ const API_VERSION = 'v20.0';
 async function sendPdfViaWhatsApp(pdfPath, formData) {
   const phoneNumberId = process.env.PHONE_NUMBER_ID;
   const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
-  const recipient = process.env.RECIPIENT_PHONE || '+919360815965';
+  const recipient = process.env.RECIPIENT_PHONE;
 
-  if (!phoneNumberId || !accessToken) {
+  if (!phoneNumberId || !accessToken || !recipient) {
     throw new Error(
-      'WhatsApp credentials not configured. Set PHONE_NUMBER_ID and WHATSAPP_ACCESS_TOKEN in .env'
+      'WhatsApp credentials not configured. Set PHONE_NUMBER_ID, WHATSAPP_ACCESS_TOKEN, and RECIPIENT_PHONE in environment variables'
     );
   }
 
