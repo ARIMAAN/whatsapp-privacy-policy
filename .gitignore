@@ -12,6 +12,12 @@ logs/
 generated/
 *.pdf
 
+# Helper scripts (not needed in production)
+generate-static-pdf.js
+
+# Exception: commit the static divine-gift PDF
+!static/divine-gift.pdf
+
 # IDE / OS
 .vscode/
 .idea/
