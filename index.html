@@ -1,33 +1,175 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Privacy Policy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form — WhatsApp PDF Automation</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 480px;
+    margin: 60px auto;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+  h1 {
+    font-size: 24px;
+    margin: 0 0 8px;
+    color: #2563eb;
+  }
+  p.subtitle {
+    margin: 0 0 24px;
+    color: #6b7280;
+    font-size: 14px;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #374151;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+  }
+  input:focus, textarea:focus {
+    border-color: #2563eb;
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button:hover { background: #1d4ed8; }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  #status {
+    margin-top: 16px;
+    font-size: 14px;
+    min-height: 20px;
+  }
+  .success { color: #15803d; }
+  .error { color: #b91c1c; }
+  .hint {
+    margin-top: 24px;
+    padding: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e40af;
+  }
+</style>
 </head>
 <body>
-    <h1>Privacy Policy</h1>
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p class="subtitle">Submit your details. A PDF of your submission is generated and sent to our WhatsApp number.</p>
 
-    <p>Last updated: November 27, 2026</p>
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">Name <span style="color:#b91c1c">*</span></label>
+        <input id="name" name="name" type="text" required placeholder="John Doe">
+      </div>
 
-    <h2>Information Collection</h2>
-    <p>Our application processes phone numbers
-    and messages to provide WhatsApp messaging
-    services.</p>
+      <div class="form-group">
+        <label for="email">Email <span style="color:#b91c1c">*</span></label>
+        <input id="email" name="email" type="email" required placeholder="john@example.com">
+      </div>
 
-    <h2>Information Usage</h2>
-    <p>Information is used to deliver messages
-    requested by the application owner.</p>
+      <div class="form-group">
+        <label for="phone">Phone <span style="color:#b91c1c">*</span></label>
+        <input id="phone" name="phone" type="tel" required placeholder="+91 99999 99999">
+      </div>
 
-    <h2>Data Sharing</h2>
-    <p>We do not sell personal information.
-    WhatsApp services are provided through
-    Meta's WhatsApp Business Platform.</p>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Optional message..."></textarea>
+      </div>
 
-    <h2>Data Deletion</h2>
-    <p>Contact the application administrator
-    to request deletion of your information.</p>
+      <button type="submit" id="submitBtn">Send</button>
+    </form>
 
-    <h2>Contact</h2>
-    <p>Email: YOUR_EMAIL@gmail.com</p>
+    <div id="status"></div>
+
+    <div class="hint">
+      <strong>How it works:</strong> The backend renders your details into a PDF
+      (Puppeteer), uploads it to Meta, and sends a document message via the WhatsApp
+      Cloud API to the configured receiving number (+91 7010815965). You will not
+      receive the PDF yourself — it goes to the test recipient only.
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('status');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.className = '';
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      const formData = new FormData(form);
+      const payload = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        message: formData.get('message') || '',
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed (${res.status})`);
+        }
+
+        status.className = 'success';
+        status.textContent = '✅ Sent! Your details were turned into a PDF and delivered to our WhatsApp number.';
+        form.reset();
+      } catch (err) {
+        status.className = 'error';
+        status.textContent = '❌ ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send';
+      }
+    });
+  </script>
 </body>
 </html>

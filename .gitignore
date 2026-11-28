@@ -1,15 +1,18 @@
-# Environment variables (contains sensitive credentials)
+# Environment variables (contains sensitive credentials — never commit)
 .env
 
-# Python cache
-__pycache__/
-*.py[c]
-*.pyo
+# Dependencies
+node_modules/
 
-# Logs (all locations)
-logs/*.log
-WhatsAppSender/logs/*.log
+# Logs
+logs/
+*.log
 
-# Virtual environment
-venv/
-.venv/
+# Generated temporary PDFs
+generated/
+*.pdf
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
