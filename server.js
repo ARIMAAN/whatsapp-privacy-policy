@@ -18,6 +18,7 @@ app.get('/', (_req, res) => {
 
 // API routes
 app.use('/api/contact', contactRoute);
+app.use('/api/webhook', require('./src/routes/webhookRoute'));
 app.use('/api/webhooks', require('./src/routes/webhookRoute'));
 
 // 404
@@ -34,6 +35,11 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`WhatsApp PDF Automation server running on http://localhost:${PORT}`);
-});
+// Only listen when running locally (not on Vercel serverless)
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`WhatsApp PDF Automation server running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

@@ -1,8 +1,9 @@
 /**
  * Vercel serverless entry point for the Express app.
- * Exposes the Express app as a Vercel Node.js function.
+ * Exports a handler function that Vercel @vercel/node can invoke.
  */
 const app = require('../server.js');
 
-// Export the app so Vercel can invoke it as a serverless function.
-module.exports = app;
+module.exports = (req, res) => {
+  app(req, res);
+};

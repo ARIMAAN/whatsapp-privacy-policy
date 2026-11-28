@@ -6,107 +6,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Form — WhatsApp PDF Automation</title>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
     color: #1f2937;
-    background: #f3f4f6;
-    margin: 0;
-    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
   }
   .container {
-    max-width: 480px;
-    margin: 60px auto;
-    padding: 32px;
+    max-width: 600px;
+    margin: 0 auto;
     background: #ffffff;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    padding: 48px 40px;
   }
-  h1 {
-    font-size: 24px;
-    margin: 0 0 8px;
-    color: #2563eb;
+  .header { text-align: center; margin-bottom: 40px; }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
   }
-  p.subtitle {
-    margin: 0 0 24px;
-    color: #6b7280;
+  .header p { color: #6b7280; font-size: 16px; }
+  .form { display: flex; flex-direction: column; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
     font-size: 14px;
-  }
-  .form-group {
-    margin-bottom: 16px;
-  }
-  label {
-    display: block;
-    font-size: 13px;
     font-weight: 600;
-    margin-bottom: 6px;
     color: #374151;
   }
-  input, textarea {
+  .form-group label span { color: #ef4444; margin-left: 4px; }
+  .form-group input, .form-group textarea {
     width: 100%;
-    padding: 10px 12px;
-    font-size: 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    outline: none;
-  }
-  input:focus, textarea:focus {
-    border-color: #2563eb;
-  }
-  textarea { min-height: 100px; resize: vertical; }
-  button {
-    width: 100%;
-    padding: 12px;
-    background: #2563eb;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
+    padding: 14px 16px;
     font-size: 15px;
-    font-weight: 600;
+    font-family: inherit;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #f9fafb;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    background: #ffffff;
+  }
+  .form-group textarea { min-height: 120px; resize: vertical; font-family: inherit; }
+  button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
     margin-top: 8px;
   }
-  button:hover { background: #1d4ed8; }
-  button:disabled { opacity: 0.6; cursor: not-allowed; }
-  #status {
-    margin-top: 16px;
-    font-size: 14px;
-    min-height: 20px;
+  button[type="submit"]:hover:not(:disabled) { background: #1d4ed8; }
+  button[type="submit"]:active:not(:disabled) { transform: scale(0.98); }
+  button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #93c5fd;
   }
-  .success { color: #15803d; }
-  .error { color: #b91c1c; }
+  #status { margin-top: 20px; font-size: 14px; min-height: 40px; text-align: center; }
+  .status.success { color: #15803d; font-weight: 600; }
+  .status.error { color: #b91c1c; font-weight: 600; }
   .hint {
-    margin-top: 24px;
-    padding: 12px;
+    margin-top: 32px;
+    padding: 20px;
     background: #eff6ff;
     border: 1px solid #bfdbfe;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 13px;
     color: #1e40af;
+    line-height: 1.5;
+  }
+  .hint strong { color: #1e3a8a; }
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 640px) {
+    .container { padding: 32px 24px; margin: 0 16px; }
+    body { padding: 20px 12px; }
   }
 </style>
 </head>
 <body>
   <div class="container">
-    <h1>Contact Us</h1>
-    <p class="subtitle">Submit your details. A PDF of your submission is generated and sent to our WhatsApp number.</p>
+    <div class="header">
+      <h1>Contact Us</h1>
+      <p>Submit your details — we'll generate a PDF and send it to our WhatsApp number.</p>
+    </div>
 
     <form id="contactForm" novalidate>
       <div class="form-group">
-        <label for="name">Name <span style="color:#b91c1c">*</span></label>
-        <input id="name" name="name" type="text" required placeholder="John Doe">
+        <label for="name">Name <span>*</span></label>
+        <input id="name" name="name" type="text" required placeholder="John Doe" autocomplete="name">
       </div>
 
       <div class="form-group">
-        <label for="email">Email <span style="color:#b91c1c">*</span></label>
-        <input id="email" name="email" type="email" required placeholder="john@example.com">
+        <label for="email">Email <span>*</span></label>
+        <input id="email" name="email" type="email" required placeholder="john@example.com" autocomplete="email">
       </div>
 
       <div class="form-group">
-        <label for="phone">Phone <span style="color:#b91c1c">*</span></label>
-        <input id="phone" name="phone" type="tel" required placeholder="+91 99999 99999">
+        <label for="phone">Phone <span>*</span></label>
+        <input id="phone" name="phone" type="tel" required placeholder="+91 93608 15965" autocomplete="tel">
       </div>
 
       <div class="form-group">
@@ -114,16 +137,15 @@
         <textarea id="message" name="message" placeholder="Optional message..."></textarea>
       </div>
 
-      <button type="submit" id="submitBtn">Send</button>
+      <button type="submit" id="submitBtn">Send PDF to WhatsApp</button>
     </form>
 
     <div id="status"></div>
 
     <div class="hint">
-      <strong>How it works:</strong> The backend renders your details into a PDF
-      (Puppeteer), uploads it to Meta, and sends a document message via the WhatsApp
-      Cloud API to the configured receiving number (+91 9360815965). You will not
-      receive the PDF yourself — it goes to the test recipient only.
+      <strong>How it works:</strong> Your details are rendered into a PDF, uploaded to Meta,
+      and delivered as a document message via WhatsApp Cloud API to <strong>+91 9360815965</strong>.
+      You will not receive the PDF yourself — it goes to the test recipient only.
     </div>
   </div>
 
@@ -136,8 +158,6 @@
       e.preventDefault();
       status.textContent = '';
       status.className = '';
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
 
       const formData = new FormData(form);
       const payload = {
@@ -146,6 +166,10 @@
         phone: formData.get('phone'),
         message: formData.get('message') || '',
       };
+
+      const originalBtnHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Sending...';
 
       try {
         const res = await fetch('/api/contact', {
@@ -159,15 +183,15 @@
           throw new Error(data.error || `Request failed (${res.status})`);
         }
 
-        status.className = 'success';
-        status.textContent = '✅ Sent! Your details were turned into a PDF and delivered to our WhatsApp number.';
+        status.className = 'status success';
+        status.textContent = '✅ PDF sent! Your details were delivered via WhatsApp to +91 9360815965.';
         form.reset();
       } catch (err) {
-        status.className = 'error';
+        status.className = 'status error';
         status.textContent = '❌ ' + err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Send';
+        btn.innerHTML = originalBtnHtml;
       }
     });
   </script>

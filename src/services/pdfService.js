@@ -1,12 +1,14 @@
-const puppeteer = require('puppeteer');
+const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 const path = require('path');
+const chromium = require('@sparticuz/chromium');
 const { pdfTemplate } = require('../templates/pdfTemplate');
 
 const GENERATED_DIR = path.join(__dirname, '..', '..', 'generated');
 
 /**
- * Render the submitted contact details to a PDF using Puppeteer.
+ * Render the submitted contact details to a PDF using Puppeteer + Chromium.
+ * Works both locally and on Vercel serverless (via @sparticuz/chromium).
  * Returns the absolute path to the generated PDF file.
  */
 async function generatePdf(formData) {
@@ -19,10 +21,20 @@ async function generatePdf(formData) {
 
   const html = pdfTemplate(formData);
 
-  // Launch flags improve stability in container / restricted environments
-  const browser = await puppeteer.launch({
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  });
+  const isVercel = process.env.VERCEL === '1';
+
+  const launchOptions = {
+    args: isVercel
+      ? chromium.args
+      : ['--no-sandbox', '--disable-setuid-sandbox'],
+    defaultViewport: chromium.defaultViewport,
+    executablePath: isVercel
+      ? await chromium.executablePath()
+      : undefined,
+    headless: chromium.headless,
+  };
+
+  const browser = await puppeteer.launch(launchOptions);
 
   try {
     const page = await browser.newPage();
