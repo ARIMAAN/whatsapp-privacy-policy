@@ -14,16 +14,19 @@
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
     min-height: 100vh;
     padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .container {
-    max-width: 600px;
-    margin: 0 auto;
+    max-width: 500px;
     background: #ffffff;
     border-radius: 24px;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-    padding: 48px 40px;
+    padding: 60px 40px;
+    text-align: center;
   }
-  .header { text-align: center; margin-bottom: 40px; }
+  .header { margin-bottom: 40px; }
   .header h1 {
     font-size: 32px;
     font-weight: 800;
@@ -32,34 +35,9 @@
     letter-spacing: -0.5px;
   }
   .header p { color: #6b7280; font-size: 16px; }
-  .form { display: flex; flex-direction: column; gap: 20px; }
-  .form-group { display: flex; flex-direction: column; gap: 8px; }
-  .form-group label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #374151;
-  }
-  .form-group label span { color: #ef4444; margin-left: 4px; }
-  .form-group input, .form-group textarea {
-    width: 100%;
-    padding: 14px 16px;
-    font-size: 15px;
-    font-family: inherit;
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    background: #f9fafb;
-  }
-  .form-group input:focus, .form-group textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-    background: #ffffff;
-  }
-  .form-group textarea { min-height: 120px; resize: vertical; font-family: inherit; }
   button[type="submit"] {
     width: 100%;
-    padding: 16px;
+    padding: 18px;
     background: #2563eb;
     color: #ffffff;
     border: none;
@@ -68,7 +46,6 @@
     font-weight: 700;
     cursor: pointer;
     transition: background 0.2s, transform 0.1s;
-    margin-top: 8px;
   }
   button[type="submit"]:hover:not(:disabled) { background: #1d4ed8; }
   button[type="submit"]:active:not(:disabled) { transform: scale(0.98); }
@@ -77,7 +54,7 @@
     cursor: not-allowed;
     background: #93c5fd;
   }
-  #status { margin-top: 20px; font-size: 14px; min-height: 40px; text-align: center; }
+  #status { margin-top: 24px; font-size: 14px; min-height: 40px; text-align: center; }
   .status.success { color: #15803d; font-weight: 600; }
   .status.error { color: #b91c1c; font-weight: 600; }
   .hint {
@@ -103,69 +80,32 @@
     vertical-align: middle;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  @media (max-width: 640px) {
-    .container { padding: 32px 24px; margin: 0 16px; }
-    body { padding: 20px 12px; }
-  }
 </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>Contact Us</h1>
-      <p>Submit your details — we'll generate a PDF and send it to our WhatsApp number.</p>
+      <h1>Send PDF</h1>
+      <p>Click the button below to send the PDF via WhatsApp.</p>
     </div>
 
-    <form id="contactForm" novalidate>
-      <div class="form-group">
-        <label for="name">Name <span>*</span></label>
-        <input id="name" name="name" type="text" required placeholder="John Doe" autocomplete="name">
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email <span>*</span></label>
-        <input id="email" name="email" type="email" required placeholder="john@example.com" autocomplete="email">
-      </div>
-
-      <div class="form-group">
-        <label for="phone">Phone <span>*</span></label>
-        <input id="phone" name="phone" type="tel" required placeholder="+91 93608 15965" autocomplete="tel">
-      </div>
-
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="Optional message..."></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn">Send PDF to WhatsApp</button>
-    </form>
+    <button type="submit" id="submitBtn">Send PDF to WhatsApp</button>
 
     <div id="status"></div>
 
     <div class="hint">
-      <strong>How it works:</strong> Your details are rendered into a PDF, uploaded to Meta,
+      <strong>What happens:</strong> The PDF (<em>divine-gift.pdf</em>) will be uploaded to Meta
       and delivered as a document message via WhatsApp Cloud API to <strong>+91 9360815965</strong>.
-      You will not receive the PDF yourself — it goes to the test recipient only.
     </div>
   </div>
 
   <script>
-    const form = document.getElementById('contactForm');
-    const status = document.getElementById('status');
     const btn = document.getElementById('submitBtn');
+    const status = document.getElementById('status');
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    btn.addEventListener('click', async () => {
       status.textContent = '';
       status.className = '';
-
-      const formData = new FormData(form);
-      const payload = {
-        name: formData.get('name'),
-        email: formData.get('email'),
-        phone: formData.get('phone'),
-        message: formData.get('message') || '',
-      };
 
       const originalBtnHtml = btn.innerHTML;
       btn.disabled = true;
@@ -175,7 +115,7 @@
         const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({}),
         });
         const data = await res.json();
 
@@ -184,8 +124,7 @@
         }
 
         status.className = 'status success';
-        status.textContent = '✅ PDF sent! Your details were delivered via WhatsApp to +91 9360815965.';
-        form.reset();
+        status.textContent = '✅ PDF sent via WhatsApp to +91 9360815965.';
       } catch (err) {
         status.className = 'status error';
         status.textContent = '❌ ' + err.message;
